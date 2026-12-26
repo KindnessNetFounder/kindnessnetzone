@@ -25,6 +25,12 @@
 nav a:hover { 
     color: #ff0066 !important; 
 }
+      header input {
+  color: #ffffff;
+}
+header input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}  
     </style>
 </head>
 <body>
@@ -50,16 +56,41 @@ nav a:hover {
         <h2>Our Mission</h2>
         <p>My journey into anti-bullying advocacy didn't start today; it began when I was just 11. I realized early on, that school should be a safe harbor for every student, a place where ideas grow and kindness rules.</p> 
         <p>Unfortunately, bullying often disrupts this peace. But I also learned something vital: the most dangerous part of bullying is the silence that surrounds it. That is why I chose to step up, speak out, and move from being a bystander to becoming an active Upstander.</p>
-        <p>I also realised, that sometimes teachers do not understand how bullying works among children or teenagers. So that is why I feel that I can help: Because I have the prespective of just a teenager but the knowledge of an adult.
+        <p>I also realised, that sometimes teachers do not understand how bullying works among children or teenagers. So that is why I feel that I can help: Because I have the perspective of just a teenager but the knowledge of an adult.
         <h2>What We Do Here</h2>
         <p>This platform provides practical tools, empathy games, and downloadable educational resources for students and schools. We believe that through education, awareness, and peer support, we can transform our classrooms into safe zones.</p>
         <ul>
-            <li><strong>Learn & Understand:</strong> Read our bilingual articles on recognizing and handling bullying.</li>
+            <li><strong>Learn & Understand:</strong> Read our articles on recognizing and handling bullying.</li>
             <li><strong>Take Action:</strong> Download free ready-to-use presentation toolkits and posters for your school.</li>
             <li><strong>Build Empathy:</strong> Participate in our interactive scenario-based decision games to understand the power of our choices.</li>
         </ul>
         <p style="text-align: center; font-weight: bold; margin-top: 30px; color: #2C2C2C;">Join us in breaking the silence. Together, we are louder than bullying.</p>
     </div>
-    <footer>KindnessNetZone &copy; 2026 | Created by KindnessNet Founder</footer>
+    <footer>KindnessNetZone &copy; 2026 | Created by KindnessNet Founder</footer> 
+   <script>
+  const searchInput = document.querySelector('header input');
+  if (searchInput) {
+    searchInput.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) return;
+
+      const pages = [
+        { keywords: ['article', 'articles', 'bullying', 'bystander', 'upstander', 'story'], target: 'articles.html' },
+        { keywords: ['game', 'games', 'empathy', 'quiz', 'scenario'], target: 'games.html' },
+        { keywords: ['toolkit', 'school', 'teacher', 'poster', 'resource'], target: 'toolkit.html' },
+        { keywords: ['home', 'mission', 'about'], target: 'index.html' }
+      ];
+
+      const match = pages.find(item => item.keywords.some(word => query.includes(word)));
+      if (match) {
+        window.location.href = match.target;
+      } else {
+        alert('No matching section found for: ' + searchInput.value);
+      }
+    });
+  }
+</script>
 </body>
 </html>
