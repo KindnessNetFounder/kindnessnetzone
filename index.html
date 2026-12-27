@@ -31,6 +31,41 @@ nav a:hover {
 header input::placeholder {
   color: rgba(255, 255, 255, 0.85);
 }  
+    .carousel {
+  position: relative;
+  max-width: 720px;
+  margin: 24px auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.carousel-slide {
+  display: none;
+  height: 280px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #ffffff;
+  font-size: 20px;
+}
+.carousel-slide.active {
+  display: flex;
+}
+.slide-1 { background-color: #d85b8a; }
+.slide-2 { background-color: #5b8ad8; }
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(44, 44, 44, 0.7);
+  color: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
     </style>
 </head>
 <body>
@@ -52,6 +87,12 @@ header input::placeholder {
 <a href="games.html" style="text-decoration: none; margin: 0 15px; font-weight: bold; color: #24221f;">Empathy Games</a>
 <a href="toolkit.html" style="text-decoration: none; margin: 0 15px; font-weight: bold; color: #24221f;">School Toolkit</a>
     </header>
+    <div class="carousel">
+  <div class="carousel-slide slide-1 active">Slide 1: Kindness changes a whole classroom</div>
+  <div class="carousel-slide slide-2">Slide 2: Speak up and support each other</div>
+  <button class="carousel-btn prev" type="button" aria-label="Previous slide">&#10094;</button>
+  <button class="carousel-btn next" type="button" aria-label="Next slide">&#10095;</button>
+</div>
     <div class="container">
         <h2>Our Mission</h2>
         <p>My journey into anti-bullying advocacy didn't start today; it began when I was just 11. I realized early on, that school should be a safe harbor for every student, a place where ideas grow and kindness rules.</p> 
@@ -90,6 +131,23 @@ header input::placeholder {
         alert('No matching section found for: ' + searchInput.value);
       }
     });
+  }
+</script>
+    <script>
+  const slides = document.querySelectorAll('.carousel-slide');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    slides[currentIndex].classList.remove('active');
+    currentIndex = (index + slides.length) % slides.length;
+    slides[currentIndex].classList.add('active');
+  }
+
+  if (slides.length > 0 && prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
   }
 </script>
 </body>
